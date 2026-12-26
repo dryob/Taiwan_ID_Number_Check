@@ -6,7 +6,7 @@ def Taiwan_ID_Number_Check(ID):
     if len(ID) != 10:               #字數檢查 length check
         return False
     
-    if not ID[1:9].isnumeric():   #2～10碼檢查 [1:9] not str check 
+    if not all('0' <= digit <= '9' for digit in ID[1:]):  # 第 2～10 碼限 ASCII 數字
         return False
 
     if ID[0].isnumeric():         #1碼檢查 [0] not int check
@@ -14,7 +14,7 @@ def Taiwan_ID_Number_Check(ID):
     ID = ID.lower()
     ID = list(ID)
     
-    if int(ID[1])!=1 and int(ID[1])!=2:         #2碼檢查 [1] check
+    if ID[1] not in ('1', '2'):  # 第 2 碼限 1 或 2
         return False
     
     if len(ID) == 10:             #驗證 (N0 十位數 + (N0 個位數 x 9) + (N1 x 8) + (N2 x 7) +  (N3 x 6) +  (N4 x 5) +  (N5 x 4) +  (N6 x 3) +  (N7 x 2) + N8 + N9)
