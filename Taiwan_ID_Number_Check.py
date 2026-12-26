@@ -9,7 +9,7 @@ def Taiwan_ID_Number_Check(ID):
     if not all('0' <= digit <= '9' for digit in ID[1:]):  # 第 2～10 碼限 ASCII 數字
         return False
 
-    if ID[0].isnumeric():         #1碼檢查 [0] not int check
+    if not ID[0].isascii() or ID[0].lower() not in first:
         return False
     ID = ID.lower()
     ID = list(ID)
